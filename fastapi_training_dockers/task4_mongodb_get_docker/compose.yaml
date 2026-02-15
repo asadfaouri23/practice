@@ -1,0 +1,16 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: task4_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./script.js:/docker-entrypoint-initdb.d/script.js:ro
+
+  api:
+    build: .
+    container_name: task4_api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongo
